@@ -42,3 +42,51 @@
 [2026-06-29 15:36:21,834] [INFO] [exporter.py:92] - CSV report saved successfully.
 [2026-06-29 15:36:21,834] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_google.com_20260629_153621.json
 [2026-06-29 15:36:21,834] [INFO] [exporter.py:50] - JSON report saved successfully.
+[2026-06-29 15:58:42,220] [INFO] [main.py:48] - Target validated. URL: http://localhost | Hostname: localhost | IP: 127.0.0.1
+[2026-06-29 15:58:42,222] [INFO] [validators.py:121] - HTTPS connection failed for https://localhost: HTTPSConnectionPool(host='localhost', port=443): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x107fc9640>: Failed to establish a new connection: [Errno 61] Connection refused')). Falling back to HTTP.
+[2026-06-29 15:58:42,225] [WARNING] [whatweb_scan.py:107] - WhatWeb is not installed or not in system PATH.
+[2026-06-29 15:58:42,226] [WARNING] [nikto_scan.py:109] - Nikto is not installed or not in system PATH.
+[2026-06-29 15:58:42,226] [WARNING] [nmap_scan.py:114] - Nmap is not installed or not in system PATH.
+[2026-06-29 15:58:42,226] [INFO] [scanner_manager.py:116] - Scanner WhatWeb was skipped: WhatWeb binary not found. Please install WhatWeb (e.g. 'apt install whatweb').
+[2026-06-29 15:58:42,226] [WARNING] [sslscan_scan.py:183] - SSLScan is not installed or not in system PATH.
+[2026-06-29 15:58:42,226] [WARNING] [nuclei_scan.py:107] - Nuclei is not installed or not in system PATH.
+[2026-06-29 15:58:42,226] [INFO] [scanner_manager.py:116] - Scanner Nikto was skipped: Nikto binary not found. Please install Nikto (e.g. 'apt install nikto').
+[2026-06-29 15:58:42,226] [INFO] [scanner_manager.py:116] - Scanner Nmap was skipped: Nmap binary not found. Please install Nmap (e.g. 'apt install nmap').
+[2026-06-29 15:58:42,227] [INFO] [scanner_manager.py:116] - Scanner SSLScan was skipped: SSLScan binary not found. Please install SSLScan (e.g. 'apt install sslscan').
+[2026-06-29 15:58:42,227] [INFO] [scanner_manager.py:116] - Scanner Nuclei was skipped: Nuclei binary not found. Please install Nuclei (e.g. via 'go install' or projectdiscovery repo).
+[2026-06-29 15:58:42,229] [INFO] [analyzer.py:21] - Running passive HTTP analysis on: http://localhost
+[2026-06-29 15:58:42,230] [ERROR] [analyzer.py:103] - Passive HTTP analysis connection failed: HTTPConnectionPool(host='localhost', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x10529b140>: Failed to establish a new connection: [Errno 61] Connection refused'))
+[2026-06-29 15:58:42,230] [INFO] [analyzer.py:114] - Deduplicating findings. Initial count: 0
+[2026-06-29 15:58:42,230] [INFO] [analyzer.py:135] - Deduplicated finished. Final consolidated count: 0
+[2026-06-29 15:58:42,230] [INFO] [risk_engine.py:34] - Computing risk score for 0 findings.
+[2026-06-29 15:58:42,230] [INFO] [risk_engine.py:56] - Risk Score calculation completed: 100/100 (Excellent)
+[2026-06-29 15:58:42,231] [INFO] [report_engine.py:30] - Generating visual HTML report at: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_155842.html
+[2026-06-29 15:58:42,714] [INFO] [report_engine.py:61] - HTML report generated successfully.
+[2026-06-29 15:58:42,714] [INFO] [exporter.py:64] - Exporting findings list to CSV: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_155842.csv
+[2026-06-29 15:58:42,714] [INFO] [exporter.py:92] - CSV report saved successfully.
+[2026-06-29 15:58:42,714] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_155842.json
+[2026-06-29 15:58:42,714] [INFO] [exporter.py:50] - JSON report saved successfully.
+[2026-06-29 16:01:27,311] [INFO] [main.py:48] - Target validated. URL: http://localhost | Hostname: localhost | IP: 127.0.0.1
+[2026-06-29 16:01:27,313] [INFO] [validators.py:121] - HTTPS connection failed for https://localhost: HTTPSConnectionPool(host='localhost', port=443): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x10a3592e0>: Failed to establish a new connection: [Errno 61] Connection refused')). Falling back to HTTP.
+[2026-06-29 16:01:27,317] [WARNING] [sslscan_scan.py:183] - SSLScan is not installed or not in system PATH.
+[2026-06-29 16:01:27,317] [WARNING] [nmap_scan.py:114] - Nmap is not installed or not in system PATH.
+[2026-06-29 16:01:27,317] [INFO] [scanner_manager.py:116] - Scanner SSLScan was skipped: SSLScan binary not found. Please install SSLScan (e.g. 'apt install sslscan').
+[2026-06-29 16:01:27,317] [WARNING] [whatweb_scan.py:107] - WhatWeb is not installed or not in system PATH.
+[2026-06-29 16:01:27,317] [WARNING] [nuclei_scan.py:107] - Nuclei is not installed or not in system PATH.
+[2026-06-29 16:01:27,317] [INFO] [scanner_manager.py:116] - Scanner Nmap was skipped: Nmap binary not found. Please install Nmap (e.g. 'apt install nmap').
+[2026-06-29 16:01:27,317] [WARNING] [nikto_scan.py:109] - Nikto is not installed or not in system PATH.
+[2026-06-29 16:01:27,318] [INFO] [scanner_manager.py:116] - Scanner WhatWeb was skipped: WhatWeb binary not found. Please install WhatWeb (e.g. 'apt install whatweb').
+[2026-06-29 16:01:27,318] [INFO] [scanner_manager.py:116] - Scanner Nuclei was skipped: Nuclei binary not found. Please install Nuclei (e.g. via 'go install' or projectdiscovery repo).
+[2026-06-29 16:01:27,318] [INFO] [scanner_manager.py:116] - Scanner Nikto was skipped: Nikto binary not found. Please install Nikto (e.g. 'apt install nikto').
+[2026-06-29 16:01:27,320] [INFO] [analyzer.py:21] - Running passive HTTP analysis on: http://localhost
+[2026-06-29 16:01:27,321] [ERROR] [analyzer.py:103] - Passive HTTP analysis connection failed: HTTPConnectionPool(host='localhost', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x10b4ae240>: Failed to establish a new connection: [Errno 61] Connection refused'))
+[2026-06-29 16:01:27,321] [INFO] [analyzer.py:114] - Deduplicating findings. Initial count: 0
+[2026-06-29 16:01:27,321] [INFO] [analyzer.py:135] - Deduplicated finished. Final consolidated count: 0
+[2026-06-29 16:01:27,321] [INFO] [risk_engine.py:34] - Computing risk score for 0 findings.
+[2026-06-29 16:01:27,321] [INFO] [risk_engine.py:56] - Risk Score calculation completed: 100/100 (Excellent)
+[2026-06-29 16:01:27,321] [INFO] [report_engine.py:30] - Generating visual HTML report at: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_160127.html
+[2026-06-29 16:01:27,668] [INFO] [report_engine.py:61] - HTML report generated successfully.
+[2026-06-29 16:01:27,669] [INFO] [exporter.py:64] - Exporting findings list to CSV: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_160127.csv
+[2026-06-29 16:01:27,669] [INFO] [exporter.py:92] - CSV report saved successfully.
+[2026-06-29 16:01:27,669] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_160127.json
+[2026-06-29 16:01:27,669] [INFO] [exporter.py:50] - JSON report saved successfully.

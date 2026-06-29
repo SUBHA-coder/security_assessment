@@ -1,3 +1,5 @@
+import os
+import sys
 import subprocess
 import time
 import shutil
@@ -9,6 +11,31 @@ class CommandRunner:
     Safely executes CLI tools using subprocess without shell=True to prevent injection vulnerabilities.
     Handles timeouts, checks for binary existence, and captures output logs.
     """
+
+    @classmethod
+    def _get_env(cls) -> dict:
+        """
+        Returns an environment copy with common search paths appended to PATH.
+        """
+        env = os.environ.copy()
+        path_val = env.get("PATH", "")
+        common_paths = [
+            "/usr/local/bin",
+            "/opt/homebrew/bin",
+            "/opt/homebrew/sbin",
+            "/usr/bin",
+            "/bin",
+            "/usr/sbin",
+            "/sbin",
+            os.path.expanduser("~/go/bin")
+        ]
+        additional_paths = [p for p in common_paths if os.path.exists(p)]
+        if additional_paths:
+            if path_val:
+                env["PATH"] = ":".join(additional_paths) + ":" + path_val
+            else:
+                env["PATH"] = ":".join(additional_paths)
+        return env
 
     @staticmethod
     def execute(args: List[str], timeout: int = 600) -> Tuple[bool, str, float]:
@@ -34,7 +61,8 @@ class CommandRunner:
                 stderr=subprocess.PIPE,
                 text=True,
                 timeout=timeout,
-                shell=False
+                shell=False,
+                env=CommandRunner._get_env()
             )
             
             execution_time = time.time() - start_time
@@ -76,9 +104,10 @@ class CommandRunner:
         """
         Checks if a given binary is executable and exists on the target host's PATH.
         """
+        env_path = CommandRunner._get_env().get("PATH", "")
         # shutil.which checks if command is in environment's PATH
-        exists = subprocess.sys.platform != "win32" and (shutil.which(binary_name) is not None)
+        exists = sys.platform != "win32" and (shutil.which(binary_name, path=env_path) is not None)
         # For simplicity and cross-platform checks:
         if not exists:
-            exists = shutil.which(binary_name) is not None
+            exists = shutil.which(binary_name, path=env_path) is not None
         return bool(exists)

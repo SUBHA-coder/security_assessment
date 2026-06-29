@@ -139,7 +139,7 @@ def run_scan(target_host: str) -> ScannerResult:
     
     success, output_data, elapsed = CommandRunner.execute(args, timeout=SCAN_TIMEOUTS["nmap"])
     
-    if not success and "Requires root privileges" in output_data:
+    if not success and "requires root privileges" in output_data.lower():
         # Fallback without -O if permission denied
         logger.warning("Nmap OS detection (-O) requires root. Re-running Nmap without OS detection.")
         args = [

@@ -14,7 +14,7 @@ from utils.helpers import format_time
 # Import individual scan engines
 import modules.nmap_scan as nmap_scan
 import modules.whatweb_scan as whatweb_scan
-from modules import sslscan_scan  # Check import path later
+import modules.sslscan_scan as sslscan_scan
 import modules.nikto_scan as nikto_scan
 import modules.nuclei_scan as nuclei_scan
 

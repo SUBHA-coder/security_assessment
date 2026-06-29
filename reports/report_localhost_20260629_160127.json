@@ -1,0 +1,47 @@
+{
+    "target_info": {
+        "url": "http://localhost",
+        "hostname": "localhost",
+        "ip_address": "127.0.0.1",
+        "dns_records": {},
+        "tls_support": false,
+        "preferred_url": "http://localhost"
+    },
+    "scan_timestamp": "2026-06-29 16:01:27",
+    "security_score": 100,
+    "risk_level": "Excellent",
+    "risk_color": "green",
+    "findings": [],
+    "scanners_execution": {
+        "SSLScan": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "SSLScan binary not found. Please install SSLScan (e.g. 'apt install sslscan').",
+            "findings_count": 0
+        },
+        "Nmap": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Nmap binary not found. Please install Nmap (e.g. 'apt install nmap').",
+            "findings_count": 0
+        },
+        "WhatWeb": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "WhatWeb binary not found. Please install WhatWeb (e.g. 'apt install whatweb').",
+            "findings_count": 0
+        },
+        "Nuclei": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Nuclei binary not found. Please install Nuclei (e.g. via 'go install' or projectdiscovery repo).",
+            "findings_count": 0
+        },
+        "Nikto": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Nikto binary not found. Please install Nikto (e.g. 'apt install nikto').",
+            "findings_count": 0
+        }
+    }
+}
