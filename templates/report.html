@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRecon Pro Assessment - {{ report.target_info.hostname }}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom Glassmorphism Theme -->
+    <style>
+        :root {
+            --bg-color: {{ theme.dark_background }};
+            --card-bg: {{ theme.card_background }};
+            --text-color: {{ theme.text_color }};
+            --accent: {{ theme.accent_color }};
+            --border: {{ theme.border_color }};
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-critical { background-color: {{ theme.severity_colors.CRITICAL }}; color: #fff; }
+        .badge-high { background-color: {{ theme.severity_colors.HIGH }}; color: #fff; }
+        .badge-medium { background-color: {{ theme.severity_colors.MEDIUM }}; color: #000; }
+        .badge-low { background-color: {{ theme.severity_colors.LOW }}; color: #fff; }
+        .badge-info { background-color: {{ theme.severity_colors.INFO }}; color: #fff; }
+
+        .nav-pills .nav-link {
+            color: var(--text-color);
+            border-radius: 8px;
+            margin: 0 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        pre {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            padding: 24px 0;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        /* Severity color bars */
+        .indicator-bar {
+            width: 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg border-bottom border-secondary border-opacity-25 py-3">
+        <div class="container">
+            <span class="navbar-brand brand-title text-white fs-3">
+                <span class="text-info">AutoRecon</span> Pro
+            </span>
+            <div class="ms-auto text-end">
+                <span class="badge bg-secondary">Report Generated: {{ report.scan_timestamp }}</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        
+        <!-- Target Info & Score Overview -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-7">
+                <div class="glass-card p-4 h-100">
+                    <h3 class="text-info mb-4 border-bottom border-secondary border-opacity-25 pb-2">Target Specifications</h3>
+                    <div class="row g-3">
+                        <div class="col-sm-4 text-secondary">Target Hostname</div>
+                        <div class="col-sm-8 text-white font-monospace">{{ report.target_info.hostname }}</div>
+                        
+                        <div class="col-sm-4 text-secondary">IP Address</div>
+                        <div class="col-sm-8 text-white font-monospace">{{ report.target_info.ip_address }}</div>
+                        
+                        <div class="col-sm-4 text-secondary">Base URL</div>
+                        <div class="col-sm-8 text-white font-monospace">{{ report.target_info.url }}</div>
+
+                        <div class="col-sm-4 text-secondary">Preferred URL</div>
+                        <div class="col-sm-8 text-white font-monospace">{{ report.target_info.preferred_url or 'N/A' }}</div>
+
+                        <div class="col-sm-4 text-secondary">TLS Support</div>
+                        <div class="col-sm-8">
+                            {% if report.target_info.tls_support %}
+                                <span class="badge bg-success">TLS Active</span>
+                            {% else: %}
+                                <span class="badge bg-danger">Plaintext HTTP Only</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-5">
+                <div class="glass-card p-4 h-100 text-center d-flex flex-column justify-content-center align-items-center">
+                    {{ gauge_chart_html }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Charts Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="text-secondary mb-3">Severity Profile</h5>
+                    {{ pie_chart_html }}
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="text-secondary mb-3">Port Distribution</h5>
+                    {{ ports_chart_html }}
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="text-secondary mb-3">Scanner Durations</h5>
+                    {{ time_chart_html }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Vulnerabilities list -->
+        <div class="glass-card p-4 mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary border-opacity-25 pb-3">
+                <h3 class="mb-0 text-white">Vulnerability Findings & Anomalies</h3>
+                <span class="badge bg-dark border border-secondary">{{ report.findings|length }} Consolidated Findings</span>
+            </div>
+
+            {% if not report.findings %}
+                <div class="text-center py-5">
+                    <h4 class="text-secondary">No vulnerabilities identified during scan.</h4>
+                    <p class="text-muted">Ensure targeted configurations, plugins, and frameworks remain updated regularly.</p>
+                </div>
+            {% else %}
+                <div class="accordion accordion-flush bg-transparent" id="findingsAccordion">
+                    {% for finding in report.findings %}
+                        <div class="accordion-item bg-transparent text-white border-bottom border-secondary border-opacity-25 mb-3">
+                            <h2 class="accordion-header" id="heading-{{ loop.index }}">
+                                <button class="accordion-button collapsed bg-transparent text-white shadow-none px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ loop.index }}" aria-expanded="false" aria-controls="collapse-{{ loop.index }}">
+                                    <div class="d-flex align-items-center w-100">
+                                        <span class="badge badge-{{ finding.severity|lower }} me-3 px-3 py-2" style="min-width: 90px;">{{ finding.severity }}</span>
+                                        <span class="fs-5 me-auto text-start">{{ finding.title }}</span>
+                                        <span class="badge bg-secondary bg-opacity-25 text-info font-monospace me-3">{{ finding.scanner }}</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapse-{{ loop.index }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ loop.index }}" data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body px-0 pt-3">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <h6 class="text-info">Description</h6>
+                                            <p class="text-white-50">{{ finding.description }}</p>
+
+                                            <h6 class="text-info mt-3">Recommendation</h6>
+                                            <p class="text-white-50">{{ finding.recommendation }}</p>
+                                        </div>
+                                        <div class="col-md-4 border-start border-secondary border-opacity-25 ps-3">
+                                            <h6 class="text-info">Affected Resource</h6>
+                                            <p class="font-monospace text-warning text-break" style="font-size: 0.9rem;">{{ finding.affected_resource }}</p>
+
+                                            <h6 class="text-info mt-3">Reference URL</h6>
+                                            <p class="text-break" style="font-size: 0.85rem;">
+                                                {% if finding.reference.startswith('http') %}
+                                                    <a href="{{ finding.reference }}" target="_blank" class="link-info">{{ finding.reference }}</a>
+                                                {% else %}
+                                                    <span class="text-muted">{{ finding.reference }}</span>
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                        {% if finding.evidence %}
+                                            <div class="col-12 mt-3">
+                                                <h6 class="text-info">Technical Evidence</h6>
+                                                <pre><code>{{ finding.evidence|e }}</code></pre>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Active Scanner Operations Summary -->
+        <div class="glass-card p-4">
+            <h3 class="text-white mb-4 border-bottom border-secondary border-opacity-25 pb-2">Scanner Logs & Coverage</h3>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Scanner</th>
+                            <th>Status</th>
+                            <th>Raw Outputs File</th>
+                            <th>Findings</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for name, res in report.scanners.items() %}
+                            <tr>
+                                <td class="font-monospace text-info">{{ name }}</td>
+                                <td>
+                                    {% if res.success %}
+                                        <span class="badge bg-success">Success</span>
+                                    {% elif res.error_message and 'binary not found' in res.error_message.lower() %}
+                                        <span class="badge bg-secondary">Skipped (Not Installed)</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Failed</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-muted font-monospace text-break" style="font-size: 0.85rem;">
+                                    {{ res.output_file or 'N/A' }}
+                                </td>
+                                <td>{{ res.findings|length }}</td>
+                                <td>{{ "%.2f"|format(res.execution_time) }}s</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-center text-secondary">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 AutoRecon Pro. Created for security auditing and authorization-based assessments only.</p>
+            <small class="text-muted">Always maintain written scan permission before auditing client target domains.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
