@@ -1,0 +1,25 @@
+Scanner,Severity,Title,Description,Evidence,Recommendation,Reference
+WhatWeb,INFO,Web Technology Fingerprint Detected,"Fingerprinting detected the following technologies running on the target application: Country, HTML5, HTTPServer, IP, Meta-Author, Open-Graph-Protocol (website), Script, Strict-Transport-Security, Title, UncommonHeaders.","Target URL: https://agentstudio.in
+HTTP Status: 200
+Server Header: Vercel
+X-Powered-By: Not Detected
+Detected Components:
+- Country
+- HTML5
+- HTTPServer
+- IP
+- Meta-Author
+- Open-Graph-Protocol (website)
+- Script
+- Strict-Transport-Security
+- Title
+- UncommonHeaders","Ensure all identified technologies, plugins, and platforms are kept up to date. Remove unnecessary server response headers (like Server, X-Powered-By) to prevent information disclosure.",https://github.com/urbanadventurer/WhatWeb
+Nmap,INFO,Open Port Detected: 53/tcp (domain),The port 53/tcp is open and running service 'domain'. Hostnames: Unknown. OS Detected: Linux 4.19 - 5.15.,"Port: 53/tcp
+Service: domain
+Product Info: Cloudflare public DNS",Verify whether this service is authorized and required to be exposed. Keep the service software updated and implement host-based firewalls to restrict access if necessary.,https://nmap.org
+Nmap,INFO,Open Port Detected: 80/tcp (http),The port 80/tcp is open and running service 'http'. Hostnames: Unknown. OS Detected: Linux 4.19 - 5.15.,"Port: 80/tcp
+Service: http
+Product Info: Vercel",Verify whether this service is authorized and required to be exposed. Keep the service software updated and implement host-based firewalls to restrict access if necessary.,https://nmap.org
+Nmap,INFO,Open Port Detected: 443/tcp (http),The port 443/tcp is open and running service 'http'. Hostnames: Unknown. OS Detected: Linux 4.19 - 5.15.,"Port: 443/tcp
+Service: http
+Product Info: Golang net/http server",Verify whether this service is authorized and required to be exposed. Keep the service software updated and implement host-based firewalls to restrict access if necessary.,https://nmap.org

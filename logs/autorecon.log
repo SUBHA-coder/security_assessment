@@ -90,3 +90,37 @@
 [2026-06-29 16:01:27,669] [INFO] [exporter.py:92] - CSV report saved successfully.
 [2026-06-29 16:01:27,669] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /Users/subhadipdas/SAAS_SCANNER/reports/report_localhost_20260629_160127.json
 [2026-06-29 16:01:27,669] [INFO] [exporter.py:50] - JSON report saved successfully.
+[2026-06-29 17:50:55,992] [INFO] [main.py:48] - Target validated. URL: http://agentstudio.in | Hostname: agentstudio.in | IP: 216.198.79.1
+[2026-06-29 17:50:56,662] [INFO] [validators.py:118] - Target supports HTTPS: https://agentstudio.in (HTTP 200)
+[2026-06-29 17:50:56,680] [INFO] [command_runner.py:54] - Running command: nmap -Pn -sV -sC -O -T4 -oX /home/subhadipdas/Desktop/autorecon2/security_assessment/output/nmap_216.198.79.1.xml 216.198.79.1
+[2026-06-29 17:50:56,680] [INFO] [command_runner.py:54] - Running command: whatweb --log-json=/home/subhadipdas/Desktop/autorecon2/security_assessment/output/whatweb_https_agentstudio.in.json https://agentstudio.in
+[2026-06-29 17:50:56,681] [INFO] [command_runner.py:54] - Running command: sslscan --xml=/home/subhadipdas/Desktop/autorecon2/security_assessment/output/sslscan_agentstudio.in.xml agentstudio.in
+[2026-06-29 17:50:56,682] [INFO] [command_runner.py:54] - Running command: nuclei -u https://agentstudio.in -json-export /home/subhadipdas/Desktop/autorecon2/security_assessment/output/nuclei_https_agentstudio.in.jsonl -silent
+[2026-06-29 17:50:56,682] [INFO] [command_runner.py:54] - Running command: nikto -h https://agentstudio.in -Format csv -o /home/subhadipdas/Desktop/autorecon2/security_assessment/output/nikto_https_agentstudio.in.csv -nointeractive
+[2026-06-29 17:51:04,371] [INFO] [command_runner.py:71] - Command completed successfully: whatweb --log-json=/home/subhadipdas/Desktop/autorecon2/security_assessment/output/whatweb_https_agentstudio.in.json https://agentstudio.in in 7.69s
+[2026-06-29 17:51:04,371] [INFO] [scanner_manager.py:122] - Scanner WhatWeb finished successfully in 7.69s
+[2026-06-29 17:51:14,750] [INFO] [command_runner.py:71] - Command completed successfully: sslscan --xml=/home/subhadipdas/Desktop/autorecon2/security_assessment/output/sslscan_agentstudio.in.xml agentstudio.in in 18.07s
+[2026-06-29 17:51:14,751] [INFO] [scanner_manager.py:122] - Scanner SSLScan finished successfully in 18.07s
+[2026-06-29 17:51:40,012] [INFO] [command_runner.py:71] - Command completed successfully: nikto -h https://agentstudio.in -Format csv -o /home/subhadipdas/Desktop/autorecon2/security_assessment/output/nikto_https_agentstudio.in.csv -nointeractive in 43.33s
+[2026-06-29 17:51:40,012] [INFO] [scanner_manager.py:122] - Scanner Nikto finished successfully in 43.33s
+[2026-06-29 17:53:05,485] [INFO] [command_runner.py:71] - Command completed successfully: nmap -Pn -sV -sC -O -T4 -oX /home/subhadipdas/Desktop/autorecon2/security_assessment/output/nmap_216.198.79.1.xml 216.198.79.1 in 128.81s
+[2026-06-29 17:53:05,486] [INFO] [scanner_manager.py:122] - Scanner Nmap finished successfully in 128.81s
+[2026-06-29 18:03:05,591] [INFO] [command_runner.py:71] - Command completed successfully: nuclei -u https://agentstudio.in -json-export /home/subhadipdas/Desktop/autorecon2/security_assessment/output/nuclei_https_agentstudio.in.jsonl -silent in 728.91s
+[2026-06-29 18:03:05,592] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nuclei: 'list' object has no attribute 'get'
+[2026-06-29 18:03:05,595] [INFO] [analyzer.py:21] - Running passive HTTP analysis on: https://agentstudio.in
+[2026-06-29 18:03:05,681] [ERROR] [analyzer.py:103] - Passive HTTP analysis connection failed: HTTPSConnectionPool(host='agentstudio.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1033)')))
+[2026-06-29 18:03:05,681] [INFO] [analyzer.py:114] - Deduplicating findings. Initial count: 5
+[2026-06-29 18:03:05,682] [DEBUG] [analyzer.py:132] - Duplicate finding filtered: 'Web Technology Fingerprint Detected' on 'https://agentstudio.in'
+[2026-06-29 18:03:05,682] [INFO] [analyzer.py:135] - Deduplicated finished. Final consolidated count: 4
+[2026-06-29 18:03:05,682] [INFO] [risk_engine.py:34] - Computing risk score for 4 findings.
+[2026-06-29 18:03:05,682] [DEBUG] [risk_engine.py:40] - Finding: 'Web Technology Fingerprint Detected' | Severity: INFO | Deduction: 1
+[2026-06-29 18:03:05,682] [DEBUG] [risk_engine.py:40] - Finding: 'Open Port Detected: 53/tcp (domain)' | Severity: INFO | Deduction: 1
+[2026-06-29 18:03:05,682] [DEBUG] [risk_engine.py:40] - Finding: 'Open Port Detected: 80/tcp (http)' | Severity: INFO | Deduction: 1
+[2026-06-29 18:03:05,682] [DEBUG] [risk_engine.py:40] - Finding: 'Open Port Detected: 443/tcp (http)' | Severity: INFO | Deduction: 1
+[2026-06-29 18:03:05,682] [INFO] [risk_engine.py:56] - Risk Score calculation completed: 96/100 (Excellent)
+[2026-06-29 18:03:05,683] [INFO] [report_engine.py:30] - Generating visual HTML report at: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_agentstudio.in_20260629_180305.html
+[2026-06-29 18:03:05,792] [INFO] [report_engine.py:61] - HTML report generated successfully.
+[2026-06-29 18:03:05,792] [INFO] [exporter.py:64] - Exporting findings list to CSV: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_agentstudio.in_20260629_180305.csv
+[2026-06-29 18:03:05,792] [INFO] [exporter.py:92] - CSV report saved successfully.
+[2026-06-29 18:03:05,792] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_agentstudio.in_20260629_180305.json
+[2026-06-29 18:03:05,792] [INFO] [exporter.py:50] - JSON report saved successfully.

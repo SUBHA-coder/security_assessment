@@ -1,0 +1,5 @@
+[
+{"target":"https://agentstudio.in","http_status":307,"request_config":{"headers":{"User-Agent":"WhatWeb/0.6.4"}},"plugins":{"Country":{"string":["UNITED STATES"],"module":["US"]},"HTTPServer":{"string":["Vercel"]},"IP":{"string":["216.198.79.1"]},"RedirectLocation":{"string":["https://www.agentstudio.in/"]},"Strict-Transport-Security":{"string":["max-age=63072000"]},"UncommonHeaders":{"string":["x-vercel-id"]}}}
+,
+{"target":"https://www.agentstudio.in/","http_status":200,"request_config":{"headers":{"User-Agent":"WhatWeb/0.6.4"}},"plugins":{"Country":{"string":["UNITED STATES"],"module":["US"]},"HTML5":{},"HTTPServer":{"string":["Vercel"]},"IP":{"string":["216.198.79.1"]},"Meta-Author":{"string":["Lovable"]},"Open-Graph-Protocol":{"version":["website"]},"Script":{"string":["module"]},"Strict-Transport-Security":{"string":["max-age=63072000"]},"Title":{"string":["ai-agent-vista"]},"UncommonHeaders":{"string":["access-control-allow-origin,x-vercel-cache,x-vercel-id"]}}}
+]

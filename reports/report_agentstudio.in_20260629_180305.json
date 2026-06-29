@@ -1,0 +1,88 @@
+{
+    "target_info": {
+        "url": "http://agentstudio.in",
+        "hostname": "agentstudio.in",
+        "ip_address": "216.198.79.1",
+        "dns_records": {},
+        "tls_support": true,
+        "preferred_url": "https://agentstudio.in"
+    },
+    "scan_timestamp": "2026-06-29 18:03:05",
+    "security_score": 96,
+    "risk_level": "Excellent",
+    "risk_color": "green",
+    "findings": [
+        {
+            "scanner": "WhatWeb",
+            "severity": "INFO",
+            "title": "Web Technology Fingerprint Detected",
+            "description": "Fingerprinting detected the following technologies running on the target application: Country, HTML5, HTTPServer, IP, Meta-Author, Open-Graph-Protocol (website), Script, Strict-Transport-Security, Title, UncommonHeaders.",
+            "evidence": "Target URL: https://agentstudio.in\nHTTP Status: 200\nServer Header: Vercel\nX-Powered-By: Not Detected\nDetected Components:\n- Country\n- HTML5\n- HTTPServer\n- IP\n- Meta-Author\n- Open-Graph-Protocol (website)\n- Script\n- Strict-Transport-Security\n- Title\n- UncommonHeaders",
+            "recommendation": "Ensure all identified technologies, plugins, and platforms are kept up to date. Remove unnecessary server response headers (like Server, X-Powered-By) to prevent information disclosure.",
+            "reference": "https://github.com/urbanadventurer/WhatWeb",
+            "affected_resource": "https://agentstudio.in"
+        },
+        {
+            "scanner": "Nmap",
+            "severity": "INFO",
+            "title": "Open Port Detected: 53/tcp (domain)",
+            "description": "The port 53/tcp is open and running service 'domain'. Hostnames: Unknown. OS Detected: Linux 4.19 - 5.15.",
+            "evidence": "Port: 53/tcp\nService: domain\nProduct Info: Cloudflare public DNS",
+            "recommendation": "Verify whether this service is authorized and required to be exposed. Keep the service software updated and implement host-based firewalls to restrict access if necessary.",
+            "reference": "https://nmap.org",
+            "affected_resource": "216.198.79.1:53"
+        },
+        {
+            "scanner": "Nmap",
+            "severity": "INFO",
+            "title": "Open Port Detected: 80/tcp (http)",
+            "description": "The port 80/tcp is open and running service 'http'. Hostnames: Unknown. OS Detected: Linux 4.19 - 5.15.",
+            "evidence": "Port: 80/tcp\nService: http\nProduct Info: Vercel",
+            "recommendation": "Verify whether this service is authorized and required to be exposed. Keep the service software updated and implement host-based firewalls to restrict access if necessary.",
+            "reference": "https://nmap.org",
+            "affected_resource": "216.198.79.1:80"
+        },
+        {
+            "scanner": "Nmap",
+            "severity": "INFO",
+            "title": "Open Port Detected: 443/tcp (http)",
+            "description": "The port 443/tcp is open and running service 'http'. Hostnames: Unknown. OS Detected: Linux 4.19 - 5.15.",
+            "evidence": "Port: 443/tcp\nService: http\nProduct Info: Golang net/http server",
+            "recommendation": "Verify whether this service is authorized and required to be exposed. Keep the service software updated and implement host-based firewalls to restrict access if necessary.",
+            "reference": "https://nmap.org",
+            "affected_resource": "216.198.79.1:443"
+        }
+    ],
+    "scanners_execution": {
+        "WhatWeb": {
+            "success": true,
+            "execution_time_seconds": 7.690157651901245,
+            "error_message": "",
+            "findings_count": 2
+        },
+        "SSLScan": {
+            "success": true,
+            "execution_time_seconds": 18.068967580795288,
+            "error_message": "",
+            "findings_count": 0
+        },
+        "Nikto": {
+            "success": true,
+            "execution_time_seconds": 43.33013558387756,
+            "error_message": "",
+            "findings_count": 0
+        },
+        "Nmap": {
+            "success": true,
+            "execution_time_seconds": 128.8051986694336,
+            "error_message": "",
+            "findings_count": 3
+        },
+        "Nuclei": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: 'list' object has no attribute 'get'",
+            "findings_count": 0
+        }
+    }
+}
