@@ -1,4 +1,5 @@
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, List, Callable, Tuple, Any
 from rich.console import Console
@@ -13,8 +14,7 @@ from utils.helpers import format_time
 # Import individual scan engines
 import modules.nmap_scan as nmap_scan
 import modules.whatweb_scan as whatweb_scan
-import modules.sslscan_scan.py as sslscan_scan  # Check import path later
-import modules.sslscan_scan as sslscan_scan
+from modules import sslscan_scan  # Check import path later
 import modules.nikto_scan as nikto_scan
 import modules.nuclei_scan as nuclei_scan
 

@@ -1,0 +1,88 @@
+{
+    "target_info": {
+        "url": "http://google.com",
+        "hostname": "google.com",
+        "ip_address": "142.250.206.174",
+        "dns_records": {},
+        "tls_support": true,
+        "preferred_url": "https://google.com"
+    },
+    "scan_timestamp": "2026-06-29 15:36:21",
+    "security_score": 86,
+    "risk_level": "Good",
+    "risk_color": "blue",
+    "findings": [
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "MEDIUM",
+            "title": "Missing Security Header: Strict-Transport-Security",
+            "description": "HTTP Strict Transport Security (HSTS) header is missing. Without HSTS, attackers can perform SSL stripping attacks.",
+            "evidence": "Target Headers:\nContent-Type: text/html; charset=ISO-8859-1\nDate: Mon, 29 Jun 2026 10:06:21 GMT\nExpires: -1\nCache-Control: private, max-age=0\nContent-Security-Policy-Report-Only: object-src 'none';base-uri 'self';script-src 'nonce-GbibpAMxG9AXloqBDjcPfQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp\nAccept-CH: Sec-CH-Prefers-Color-Scheme\nP3P: CP=\"This is not a P3P policy! See g.co/p3phelp for more info.\"\nContent-Encoding: gzip\nServer: gws\nX-XSS-Protection: 0\nX-Frame-Options: SAMEORIGIN\nSet-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly\nAlt-Svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000\nTransfer-Encoding: chunked",
+            "recommendation": "Configure the 'Strict-Transport-Security' header with a max-age value (e.g. 'max-age=31536000; includeSubDomains').",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://google.com"
+        },
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "LOW",
+            "title": "Missing Security Header: X-Content-Type-Options",
+            "description": "X-Content-Type-Options header is missing. Browsers might attempt to sniff MIME types, leading to script execution risks.",
+            "evidence": "Target Headers:\nContent-Type: text/html; charset=ISO-8859-1\nDate: Mon, 29 Jun 2026 10:06:21 GMT\nExpires: -1\nCache-Control: private, max-age=0\nContent-Security-Policy-Report-Only: object-src 'none';base-uri 'self';script-src 'nonce-GbibpAMxG9AXloqBDjcPfQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp\nAccept-CH: Sec-CH-Prefers-Color-Scheme\nP3P: CP=\"This is not a P3P policy! See g.co/p3phelp for more info.\"\nContent-Encoding: gzip\nServer: gws\nX-XSS-Protection: 0\nX-Frame-Options: SAMEORIGIN\nSet-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly\nAlt-Svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000\nTransfer-Encoding: chunked",
+            "recommendation": "Configure 'X-Content-Type-Options' header set to 'nosniff'.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://google.com"
+        },
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "LOW",
+            "title": "Missing Security Header: Content-Security-Policy",
+            "description": "Content Security Policy (CSP) header is missing. CSP is crucial to mitigating Cross-Site Scripting (XSS) and data injection.",
+            "evidence": "Target Headers:\nContent-Type: text/html; charset=ISO-8859-1\nDate: Mon, 29 Jun 2026 10:06:21 GMT\nExpires: -1\nCache-Control: private, max-age=0\nContent-Security-Policy-Report-Only: object-src 'none';base-uri 'self';script-src 'nonce-GbibpAMxG9AXloqBDjcPfQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp\nAccept-CH: Sec-CH-Prefers-Color-Scheme\nP3P: CP=\"This is not a P3P policy! See g.co/p3phelp for more info.\"\nContent-Encoding: gzip\nServer: gws\nX-XSS-Protection: 0\nX-Frame-Options: SAMEORIGIN\nSet-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly\nAlt-Svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000\nTransfer-Encoding: chunked",
+            "recommendation": "Define a robust 'Content-Security-Policy' that restricts script, style, and object loading sources.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://google.com"
+        },
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "INFO",
+            "title": "Missing Security Header: Referrer-Policy",
+            "description": "Referrer-Policy header is missing. Secure referrers should be enforced to prevent leaking sensitive query variables.",
+            "evidence": "Target Headers:\nContent-Type: text/html; charset=ISO-8859-1\nDate: Mon, 29 Jun 2026 10:06:21 GMT\nExpires: -1\nCache-Control: private, max-age=0\nContent-Security-Policy-Report-Only: object-src 'none';base-uri 'self';script-src 'nonce-GbibpAMxG9AXloqBDjcPfQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp\nAccept-CH: Sec-CH-Prefers-Color-Scheme\nP3P: CP=\"This is not a P3P policy! See g.co/p3phelp for more info.\"\nContent-Encoding: gzip\nServer: gws\nX-XSS-Protection: 0\nX-Frame-Options: SAMEORIGIN\nSet-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly\nAlt-Svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000\nTransfer-Encoding: chunked",
+            "recommendation": "Configure 'Referrer-Policy' to 'strict-origin-when-cross-origin' or 'no-referrer'.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://google.com"
+        }
+    ],
+    "scanners_execution": {
+        "SSLScan": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "WhatWeb": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "Nmap": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "Nikto": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "Nuclei": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        }
+    }
+}

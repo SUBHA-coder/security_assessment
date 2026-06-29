@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRecon Pro Assessment - google.com</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom Glassmorphism Theme -->
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-color: #f8fafc;
+            --accent: #38bdf8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-critical { background-color: #ef4444; color: #fff; }
+        .badge-high { background-color: #f97316; color: #fff; }
+        .badge-medium { background-color: #eab308; color: #000; }
+        .badge-low { background-color: #3b82f6; color: #fff; }
+        .badge-info { background-color: #64748b; color: #fff; }
+
+        .nav-pills .nav-link {
+            color: var(--text-color);
+            border-radius: 8px;
+            margin: 0 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--accent);
+            color: #000;
+            font-weight: 600;
+        }
+
+        pre {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            padding: 24px 0;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        /* Severity color bars */
+        .indicator-bar {
+            width: 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg border-bottom border-secondary border-opacity-25 py-3">
+        <div class="container">
+            <span class="navbar-brand brand-title text-white fs-3">
+                <span class="text-info">AutoRecon</span> Pro
+            </span>
+            <div class="ms-auto text-end">
+                <span class="badge bg-secondary">Report Generated: 2026-06-29 15:36:21</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        
+        <!-- Target Info & Score Overview -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-7">
+                <div class="glass-card p-4 h-100">
+                    <h3 class="text-info mb-4 border-bottom border-secondary border-opacity-25 pb-2">Target Specifications</h3>
+                    <div class="row g-3">
+                        <div class="col-sm-4 text-secondary">Target Hostname</div>
+                        <div class="col-sm-8 text-white font-monospace">google.com</div>
+                        
+                        <div class="col-sm-4 text-secondary">IP Address</div>
+                        <div class="col-sm-8 text-white font-monospace">142.250.206.174</div>
+                        
+                        <div class="col-sm-4 text-secondary">Base URL</div>
+                        <div class="col-sm-8 text-white font-monospace">http://google.com</div>
+
+                        <div class="col-sm-4 text-secondary">Preferred URL</div>
+                        <div class="col-sm-8 text-white font-monospace">https://google.com</div>
+
+                        <div class="col-sm-4 text-secondary">TLS Support</div>
+                        <div class="col-sm-8">
+                            
+                                <span class="badge bg-success">TLS Active</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-5">
+                <div class="glass-card p-4 h-100 text-center d-flex flex-column justify-content-center align-items-center">
+                    &lt;div style=&#34;height:260px; width:100%;&#34;&gt;                        &lt;script&gt;window.PlotlyConfig = {MathJaxConfig: &#39;local&#39;};&lt;/script&gt;
+        &lt;script charset=&#34;utf-8&#34; src=&#34;https://cdn.plot.ly/plotly-3.6.0.min.js&#34; integrity=&#34;sha256-QaOVwtVY0T02VaHrr6pnoHLCwayMJp4O5n4YyaE3rJk=&#34; crossorigin=&#34;anonymous&#34;&gt;&lt;/script&gt;                &lt;div id=&#34;b21f9704-9285-4163-8b1f-51ec21d86d28&#34; class=&#34;plotly-graph-div&#34; style=&#34;height:100%; width:100%;&#34;&gt;&lt;/div&gt;            &lt;script&gt;                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById(&#34;b21f9704-9285-4163-8b1f-51ec21d86d28&#34;)) {                    Plotly.newPlot(                        &#34;b21f9704-9285-4163-8b1f-51ec21d86d28&#34;,                        [{&#34;gauge&#34;:{&#34;axis&#34;:{&#34;range&#34;:[0,100],&#34;tickcolor&#34;:&#34;#f8fafc&#34;},&#34;bar&#34;:{&#34;color&#34;:&#34;#3b82f6&#34;},&#34;bgcolor&#34;:&#34;rgba(30, 41, 59, 0.5)&#34;,&#34;bordercolor&#34;:&#34;rgba(255, 255, 255, 0.1)&#34;,&#34;borderwidth&#34;:1,&#34;steps&#34;:[{&#34;color&#34;:&#34;rgba(239, 68, 68, 0.1)&#34;,&#34;range&#34;:[0,50]},{&#34;color&#34;:&#34;rgba(234, 179, 8, 0.1)&#34;,&#34;range&#34;:[50,75]},{&#34;color&#34;:&#34;rgba(34, 197, 94, 0.1)&#34;,&#34;range&#34;:[75,100]}]},&#34;mode&#34;:&#34;gauge+number&#34;,&#34;number&#34;:{&#34;font&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;}},&#34;title&#34;:{&#34;font&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;,&#34;size&#34;:18},&#34;text&#34;:&#34;Risk: Good&#34;},&#34;value&#34;:86,&#34;type&#34;:&#34;indicator&#34;}],                        {&#34;template&#34;:{&#34;data&#34;:{&#34;histogram2dcontour&#34;:[{&#34;type&#34;:&#34;histogram2dcontour&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;choropleth&#34;:[{&#34;type&#34;:&#34;choropleth&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;histogram2d&#34;:[{&#34;type&#34;:&#34;histogram2d&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;heatmap&#34;:[{&#34;type&#34;:&#34;heatmap&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;contourcarpet&#34;:[{&#34;type&#34;:&#34;contourcarpet&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;contour&#34;:[{&#34;type&#34;:&#34;contour&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;surface&#34;:[{&#34;type&#34;:&#34;surface&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;mesh3d&#34;:[{&#34;type&#34;:&#34;mesh3d&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;scatter&#34;:[{&#34;fillpattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2},&#34;type&#34;:&#34;scatter&#34;}],&#34;parcoords&#34;:[{&#34;type&#34;:&#34;parcoords&#34;,&#34;line&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterpolargl&#34;:[{&#34;type&#34;:&#34;scatterpolargl&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;bar&#34;:[{&#34;error_x&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;error_y&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;marker&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#E5ECF6&#34;,&#34;width&#34;:0.5},&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;bar&#34;}],&#34;scattergeo&#34;:[{&#34;type&#34;:&#34;scattergeo&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterpolar&#34;:[{&#34;type&#34;:&#34;scatterpolar&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;histogram&#34;:[{&#34;marker&#34;:{&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;histogram&#34;}],&#34;scattergl&#34;:[{&#34;type&#34;:&#34;scattergl&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatter3d&#34;:[{&#34;type&#34;:&#34;scatter3d&#34;,&#34;line&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}},&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattermap&#34;:[{&#34;type&#34;:&#34;scattermap&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattermapbox&#34;:[{&#34;type&#34;:&#34;scattermapbox&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterternary&#34;:[{&#34;type&#34;:&#34;scatterternary&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattercarpet&#34;:[{&#34;type&#34;:&#34;scattercarpet&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;carpet&#34;:[{&#34;aaxis&#34;:{&#34;endlinecolor&#34;:&#34;#2a3f5f&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;minorgridcolor&#34;:&#34;white&#34;,&#34;startlinecolor&#34;:&#34;#2a3f5f&#34;},&#34;baxis&#34;:{&#34;endlinecolor&#34;:&#34;#2a3f5f&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;minorgridcolor&#34;:&#34;white&#34;,&#34;startlinecolor&#34;:&#34;#2a3f5f&#34;},&#34;type&#34;:&#34;carpet&#34;}],&#34;table&#34;:[{&#34;cells&#34;:{&#34;fill&#34;:{&#34;color&#34;:&#34;#EBF0F8&#34;},&#34;line&#34;:{&#34;color&#34;:&#34;white&#34;}},&#34;header&#34;:{&#34;fill&#34;:{&#34;color&#34;:&#34;#C8D4E3&#34;},&#34;line&#34;:{&#34;color&#34;:&#34;white&#34;}},&#34;type&#34;:&#34;table&#34;}],&#34;barpolar&#34;:[{&#34;marker&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#E5ECF6&#34;,&#34;width&#34;:0.5},&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;barpolar&#34;}],&#34;pie&#34;:[{&#34;automargin&#34;:true,&#34;type&#34;:&#34;pie&#34;}]},&#34;layout&#34;:{&#34;autotypenumbers&#34;:&#34;strict&#34;,&#34;colorway&#34;:[&#34;#636efa&#34;,&#34;#EF553B&#34;,&#34;#00cc96&#34;,&#34;#ab63fa&#34;,&#34;#FFA15A&#34;,&#34;#19d3f3&#34;,&#34;#FF6692&#34;,&#34;#B6E880&#34;,&#34;#FF97FF&#34;,&#34;#FECB52&#34;],&#34;font&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;hovermode&#34;:&#34;closest&#34;,&#34;hoverlabel&#34;:{&#34;align&#34;:&#34;left&#34;},&#34;paper_bgcolor&#34;:&#34;white&#34;,&#34;plot_bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;polar&#34;:{&#34;bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;angularaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;radialaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;}},&#34;ternary&#34;:{&#34;bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;aaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;baxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;caxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;}},&#34;coloraxis&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}},&#34;colorscale&#34;:{&#34;sequential&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]],&#34;sequentialminus&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]],&#34;diverging&#34;:[[0,&#34;#8e0152&#34;],[0.1,&#34;#c51b7d&#34;],[0.2,&#34;#de77ae&#34;],[0.3,&#34;#f1b6da&#34;],[0.4,&#34;#fde0ef&#34;],[0.5,&#34;#f7f7f7&#34;],[0.6,&#34;#e6f5d0&#34;],[0.7,&#34;#b8e186&#34;],[0.8,&#34;#7fbc41&#34;],[0.9,&#34;#4d9221&#34;],[1,&#34;#276419&#34;]]},&#34;xaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;,&#34;title&#34;:{&#34;standoff&#34;:15},&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;automargin&#34;:true,&#34;zerolinewidth&#34;:2},&#34;yaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;,&#34;title&#34;:{&#34;standoff&#34;:15},&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;automargin&#34;:true,&#34;zerolinewidth&#34;:2},&#34;scene&#34;:{&#34;xaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2},&#34;yaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2},&#34;zaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2}},&#34;shapedefaults&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;}},&#34;annotationdefaults&#34;:{&#34;arrowcolor&#34;:&#34;#2a3f5f&#34;,&#34;arrowhead&#34;:0,&#34;arrowwidth&#34;:1},&#34;geo&#34;:{&#34;bgcolor&#34;:&#34;white&#34;,&#34;landcolor&#34;:&#34;#E5ECF6&#34;,&#34;subunitcolor&#34;:&#34;white&#34;,&#34;showland&#34;:true,&#34;showlakes&#34;:true,&#34;lakecolor&#34;:&#34;white&#34;},&#34;title&#34;:{&#34;x&#34;:0.05},&#34;mapbox&#34;:{&#34;style&#34;:&#34;light&#34;}}},&#34;font&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;},&#34;margin&#34;:{&#34;l&#34;:20,&#34;r&#34;:20,&#34;t&#34;:50,&#34;b&#34;:20},&#34;paper_bgcolor&#34;:&#34;rgba(0,0,0,0)&#34;,&#34;plot_bgcolor&#34;:&#34;rgba(0,0,0,0)&#34;,&#34;height&#34;:260},                        {&#34;responsive&#34;: true}                    )                };            &lt;/script&gt;        &lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Charts Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="text-secondary mb-3">Severity Profile</h5>
+                    &lt;div style=&#34;height:260px; width:100%;&#34;&gt;                            &lt;div id=&#34;bc8e8053-0b96-49d1-b005-8dae0f7d25bb&#34; class=&#34;plotly-graph-div&#34; style=&#34;height:100%; width:100%;&#34;&gt;&lt;/div&gt;            &lt;script&gt;                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById(&#34;bc8e8053-0b96-49d1-b005-8dae0f7d25bb&#34;)) {                    Plotly.newPlot(                        &#34;bc8e8053-0b96-49d1-b005-8dae0f7d25bb&#34;,                        [{&#34;hole&#34;:0.4,&#34;labels&#34;:[&#34;MEDIUM&#34;,&#34;LOW&#34;,&#34;INFO&#34;],&#34;marker&#34;:{&#34;colors&#34;:[&#34;#eab308&#34;,&#34;#3b82f6&#34;,&#34;#64748b&#34;]},&#34;textfont&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;},&#34;textinfo&#34;:&#34;value+percent&#34;,&#34;values&#34;:{&#34;dtype&#34;:&#34;i1&#34;,&#34;bdata&#34;:&#34;AQIB&#34;},&#34;type&#34;:&#34;pie&#34;}],                        {&#34;template&#34;:{&#34;data&#34;:{&#34;histogram2dcontour&#34;:[{&#34;type&#34;:&#34;histogram2dcontour&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;choropleth&#34;:[{&#34;type&#34;:&#34;choropleth&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;histogram2d&#34;:[{&#34;type&#34;:&#34;histogram2d&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;heatmap&#34;:[{&#34;type&#34;:&#34;heatmap&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;contourcarpet&#34;:[{&#34;type&#34;:&#34;contourcarpet&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;contour&#34;:[{&#34;type&#34;:&#34;contour&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;surface&#34;:[{&#34;type&#34;:&#34;surface&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;mesh3d&#34;:[{&#34;type&#34;:&#34;mesh3d&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;scatter&#34;:[{&#34;fillpattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2},&#34;type&#34;:&#34;scatter&#34;}],&#34;parcoords&#34;:[{&#34;type&#34;:&#34;parcoords&#34;,&#34;line&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterpolargl&#34;:[{&#34;type&#34;:&#34;scatterpolargl&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;bar&#34;:[{&#34;error_x&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;error_y&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;marker&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#E5ECF6&#34;,&#34;width&#34;:0.5},&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;bar&#34;}],&#34;scattergeo&#34;:[{&#34;type&#34;:&#34;scattergeo&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterpolar&#34;:[{&#34;type&#34;:&#34;scatterpolar&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;histogram&#34;:[{&#34;marker&#34;:{&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;histogram&#34;}],&#34;scattergl&#34;:[{&#34;type&#34;:&#34;scattergl&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatter3d&#34;:[{&#34;type&#34;:&#34;scatter3d&#34;,&#34;line&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}},&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattermap&#34;:[{&#34;type&#34;:&#34;scattermap&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattermapbox&#34;:[{&#34;type&#34;:&#34;scattermapbox&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterternary&#34;:[{&#34;type&#34;:&#34;scatterternary&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattercarpet&#34;:[{&#34;type&#34;:&#34;scattercarpet&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;carpet&#34;:[{&#34;aaxis&#34;:{&#34;endlinecolor&#34;:&#34;#2a3f5f&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;minorgridcolor&#34;:&#34;white&#34;,&#34;startlinecolor&#34;:&#34;#2a3f5f&#34;},&#34;baxis&#34;:{&#34;endlinecolor&#34;:&#34;#2a3f5f&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;minorgridcolor&#34;:&#34;white&#34;,&#34;startlinecolor&#34;:&#34;#2a3f5f&#34;},&#34;type&#34;:&#34;carpet&#34;}],&#34;table&#34;:[{&#34;cells&#34;:{&#34;fill&#34;:{&#34;color&#34;:&#34;#EBF0F8&#34;},&#34;line&#34;:{&#34;color&#34;:&#34;white&#34;}},&#34;header&#34;:{&#34;fill&#34;:{&#34;color&#34;:&#34;#C8D4E3&#34;},&#34;line&#34;:{&#34;color&#34;:&#34;white&#34;}},&#34;type&#34;:&#34;table&#34;}],&#34;barpolar&#34;:[{&#34;marker&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#E5ECF6&#34;,&#34;width&#34;:0.5},&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;barpolar&#34;}],&#34;pie&#34;:[{&#34;automargin&#34;:true,&#34;type&#34;:&#34;pie&#34;}]},&#34;layout&#34;:{&#34;autotypenumbers&#34;:&#34;strict&#34;,&#34;colorway&#34;:[&#34;#636efa&#34;,&#34;#EF553B&#34;,&#34;#00cc96&#34;,&#34;#ab63fa&#34;,&#34;#FFA15A&#34;,&#34;#19d3f3&#34;,&#34;#FF6692&#34;,&#34;#B6E880&#34;,&#34;#FF97FF&#34;,&#34;#FECB52&#34;],&#34;font&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;hovermode&#34;:&#34;closest&#34;,&#34;hoverlabel&#34;:{&#34;align&#34;:&#34;left&#34;},&#34;paper_bgcolor&#34;:&#34;white&#34;,&#34;plot_bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;polar&#34;:{&#34;bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;angularaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;radialaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;}},&#34;ternary&#34;:{&#34;bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;aaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;baxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;caxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;}},&#34;coloraxis&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}},&#34;colorscale&#34;:{&#34;sequential&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]],&#34;sequentialminus&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]],&#34;diverging&#34;:[[0,&#34;#8e0152&#34;],[0.1,&#34;#c51b7d&#34;],[0.2,&#34;#de77ae&#34;],[0.3,&#34;#f1b6da&#34;],[0.4,&#34;#fde0ef&#34;],[0.5,&#34;#f7f7f7&#34;],[0.6,&#34;#e6f5d0&#34;],[0.7,&#34;#b8e186&#34;],[0.8,&#34;#7fbc41&#34;],[0.9,&#34;#4d9221&#34;],[1,&#34;#276419&#34;]]},&#34;xaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;,&#34;title&#34;:{&#34;standoff&#34;:15},&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;automargin&#34;:true,&#34;zerolinewidth&#34;:2},&#34;yaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;,&#34;title&#34;:{&#34;standoff&#34;:15},&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;automargin&#34;:true,&#34;zerolinewidth&#34;:2},&#34;scene&#34;:{&#34;xaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2},&#34;yaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2},&#34;zaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2}},&#34;shapedefaults&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;}},&#34;annotationdefaults&#34;:{&#34;arrowcolor&#34;:&#34;#2a3f5f&#34;,&#34;arrowhead&#34;:0,&#34;arrowwidth&#34;:1},&#34;geo&#34;:{&#34;bgcolor&#34;:&#34;white&#34;,&#34;landcolor&#34;:&#34;#E5ECF6&#34;,&#34;subunitcolor&#34;:&#34;white&#34;,&#34;showland&#34;:true,&#34;showlakes&#34;:true,&#34;lakecolor&#34;:&#34;white&#34;},&#34;title&#34;:{&#34;x&#34;:0.05},&#34;mapbox&#34;:{&#34;style&#34;:&#34;light&#34;}}},&#34;font&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;},&#34;margin&#34;:{&#34;l&#34;:20,&#34;r&#34;:20,&#34;t&#34;:20,&#34;b&#34;:20},&#34;legend&#34;:{&#34;orientation&#34;:&#34;h&#34;,&#34;yanchor&#34;:&#34;bottom&#34;,&#34;y&#34;:-0.2,&#34;xanchor&#34;:&#34;center&#34;,&#34;x&#34;:0.5},&#34;paper_bgcolor&#34;:&#34;rgba(0,0,0,0)&#34;,&#34;plot_bgcolor&#34;:&#34;rgba(0,0,0,0)&#34;,&#34;height&#34;:260,&#34;showlegend&#34;:true},                        {&#34;responsive&#34;: true}                    )                };            &lt;/script&gt;        &lt;/div&gt;
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="text-secondary mb-3">Port Distribution</h5>
+                    &lt;div class=&#39;text-muted text-center py-4&#39;&gt;No open ports detected to plot.&lt;/div&gt;
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+                <div class="glass-card p-3 h-100">
+                    <h5 class="text-secondary mb-3">Scanner Durations</h5>
+                    &lt;div style=&#34;height:260px; width:100%;&#34;&gt;                            &lt;div id=&#34;37d3c190-c817-48c5-a1bc-7f5cf6deb465&#34; class=&#34;plotly-graph-div&#34; style=&#34;height:100%; width:100%;&#34;&gt;&lt;/div&gt;            &lt;script&gt;                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById(&#34;37d3c190-c817-48c5-a1bc-7f5cf6deb465&#34;)) {                    Plotly.newPlot(                        &#34;37d3c190-c817-48c5-a1bc-7f5cf6deb465&#34;,                        [{&#34;marker&#34;:{&#34;color&#34;:&#34;#a855f7&#34;},&#34;opacity&#34;:0.8,&#34;orientation&#34;:&#34;h&#34;,&#34;x&#34;:[0.0,0.0,0.0,0.0,0.0],&#34;y&#34;:[&#34;SSLScan&#34;,&#34;WhatWeb&#34;,&#34;Nmap&#34;,&#34;Nikto&#34;,&#34;Nuclei&#34;],&#34;type&#34;:&#34;bar&#34;}],                        {&#34;template&#34;:{&#34;data&#34;:{&#34;histogram2dcontour&#34;:[{&#34;type&#34;:&#34;histogram2dcontour&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;choropleth&#34;:[{&#34;type&#34;:&#34;choropleth&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;histogram2d&#34;:[{&#34;type&#34;:&#34;histogram2d&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;heatmap&#34;:[{&#34;type&#34;:&#34;heatmap&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;contourcarpet&#34;:[{&#34;type&#34;:&#34;contourcarpet&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;contour&#34;:[{&#34;type&#34;:&#34;contour&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;surface&#34;:[{&#34;type&#34;:&#34;surface&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;},&#34;colorscale&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]]}],&#34;mesh3d&#34;:[{&#34;type&#34;:&#34;mesh3d&#34;,&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}],&#34;scatter&#34;:[{&#34;fillpattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2},&#34;type&#34;:&#34;scatter&#34;}],&#34;parcoords&#34;:[{&#34;type&#34;:&#34;parcoords&#34;,&#34;line&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterpolargl&#34;:[{&#34;type&#34;:&#34;scatterpolargl&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;bar&#34;:[{&#34;error_x&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;error_y&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;marker&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#E5ECF6&#34;,&#34;width&#34;:0.5},&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;bar&#34;}],&#34;scattergeo&#34;:[{&#34;type&#34;:&#34;scattergeo&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterpolar&#34;:[{&#34;type&#34;:&#34;scatterpolar&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;histogram&#34;:[{&#34;marker&#34;:{&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;histogram&#34;}],&#34;scattergl&#34;:[{&#34;type&#34;:&#34;scattergl&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatter3d&#34;:[{&#34;type&#34;:&#34;scatter3d&#34;,&#34;line&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}},&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattermap&#34;:[{&#34;type&#34;:&#34;scattermap&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattermapbox&#34;:[{&#34;type&#34;:&#34;scattermapbox&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scatterternary&#34;:[{&#34;type&#34;:&#34;scatterternary&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;scattercarpet&#34;:[{&#34;type&#34;:&#34;scattercarpet&#34;,&#34;marker&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}}}],&#34;carpet&#34;:[{&#34;aaxis&#34;:{&#34;endlinecolor&#34;:&#34;#2a3f5f&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;minorgridcolor&#34;:&#34;white&#34;,&#34;startlinecolor&#34;:&#34;#2a3f5f&#34;},&#34;baxis&#34;:{&#34;endlinecolor&#34;:&#34;#2a3f5f&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;minorgridcolor&#34;:&#34;white&#34;,&#34;startlinecolor&#34;:&#34;#2a3f5f&#34;},&#34;type&#34;:&#34;carpet&#34;}],&#34;table&#34;:[{&#34;cells&#34;:{&#34;fill&#34;:{&#34;color&#34;:&#34;#EBF0F8&#34;},&#34;line&#34;:{&#34;color&#34;:&#34;white&#34;}},&#34;header&#34;:{&#34;fill&#34;:{&#34;color&#34;:&#34;#C8D4E3&#34;},&#34;line&#34;:{&#34;color&#34;:&#34;white&#34;}},&#34;type&#34;:&#34;table&#34;}],&#34;barpolar&#34;:[{&#34;marker&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#E5ECF6&#34;,&#34;width&#34;:0.5},&#34;pattern&#34;:{&#34;fillmode&#34;:&#34;overlay&#34;,&#34;size&#34;:10,&#34;solidity&#34;:0.2}},&#34;type&#34;:&#34;barpolar&#34;}],&#34;pie&#34;:[{&#34;automargin&#34;:true,&#34;type&#34;:&#34;pie&#34;}]},&#34;layout&#34;:{&#34;autotypenumbers&#34;:&#34;strict&#34;,&#34;colorway&#34;:[&#34;#636efa&#34;,&#34;#EF553B&#34;,&#34;#00cc96&#34;,&#34;#ab63fa&#34;,&#34;#FFA15A&#34;,&#34;#19d3f3&#34;,&#34;#FF6692&#34;,&#34;#B6E880&#34;,&#34;#FF97FF&#34;,&#34;#FECB52&#34;],&#34;font&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;},&#34;hovermode&#34;:&#34;closest&#34;,&#34;hoverlabel&#34;:{&#34;align&#34;:&#34;left&#34;},&#34;paper_bgcolor&#34;:&#34;white&#34;,&#34;plot_bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;polar&#34;:{&#34;bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;angularaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;radialaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;}},&#34;ternary&#34;:{&#34;bgcolor&#34;:&#34;#E5ECF6&#34;,&#34;aaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;baxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;},&#34;caxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;}},&#34;coloraxis&#34;:{&#34;colorbar&#34;:{&#34;outlinewidth&#34;:0,&#34;ticks&#34;:&#34;&#34;}},&#34;colorscale&#34;:{&#34;sequential&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]],&#34;sequentialminus&#34;:[[0.0,&#34;#0d0887&#34;],[0.1111111111111111,&#34;#46039f&#34;],[0.2222222222222222,&#34;#7201a8&#34;],[0.3333333333333333,&#34;#9c179e&#34;],[0.4444444444444444,&#34;#bd3786&#34;],[0.5555555555555556,&#34;#d8576b&#34;],[0.6666666666666666,&#34;#ed7953&#34;],[0.7777777777777778,&#34;#fb9f3a&#34;],[0.8888888888888888,&#34;#fdca26&#34;],[1.0,&#34;#f0f921&#34;]],&#34;diverging&#34;:[[0,&#34;#8e0152&#34;],[0.1,&#34;#c51b7d&#34;],[0.2,&#34;#de77ae&#34;],[0.3,&#34;#f1b6da&#34;],[0.4,&#34;#fde0ef&#34;],[0.5,&#34;#f7f7f7&#34;],[0.6,&#34;#e6f5d0&#34;],[0.7,&#34;#b8e186&#34;],[0.8,&#34;#7fbc41&#34;],[0.9,&#34;#4d9221&#34;],[1,&#34;#276419&#34;]]},&#34;xaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;,&#34;title&#34;:{&#34;standoff&#34;:15},&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;automargin&#34;:true,&#34;zerolinewidth&#34;:2},&#34;yaxis&#34;:{&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;ticks&#34;:&#34;&#34;,&#34;title&#34;:{&#34;standoff&#34;:15},&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;automargin&#34;:true,&#34;zerolinewidth&#34;:2},&#34;scene&#34;:{&#34;xaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2},&#34;yaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2},&#34;zaxis&#34;:{&#34;backgroundcolor&#34;:&#34;#E5ECF6&#34;,&#34;gridcolor&#34;:&#34;white&#34;,&#34;linecolor&#34;:&#34;white&#34;,&#34;showbackground&#34;:true,&#34;ticks&#34;:&#34;&#34;,&#34;zerolinecolor&#34;:&#34;white&#34;,&#34;gridwidth&#34;:2}},&#34;shapedefaults&#34;:{&#34;line&#34;:{&#34;color&#34;:&#34;#2a3f5f&#34;}},&#34;annotationdefaults&#34;:{&#34;arrowcolor&#34;:&#34;#2a3f5f&#34;,&#34;arrowhead&#34;:0,&#34;arrowwidth&#34;:1},&#34;geo&#34;:{&#34;bgcolor&#34;:&#34;white&#34;,&#34;landcolor&#34;:&#34;#E5ECF6&#34;,&#34;subunitcolor&#34;:&#34;white&#34;,&#34;showland&#34;:true,&#34;showlakes&#34;:true,&#34;lakecolor&#34;:&#34;white&#34;},&#34;title&#34;:{&#34;x&#34;:0.05},&#34;mapbox&#34;:{&#34;style&#34;:&#34;light&#34;}}},&#34;font&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;},&#34;xaxis&#34;:{&#34;tickfont&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;},&#34;title&#34;:{&#34;text&#34;:&#34;Duration (seconds)&#34;},&#34;gridcolor&#34;:&#34;rgba(255,255,255,0.05)&#34;},&#34;yaxis&#34;:{&#34;tickfont&#34;:{&#34;color&#34;:&#34;#f8fafc&#34;},&#34;title&#34;:{&#34;text&#34;:&#34;Scanner&#34;},&#34;gridcolor&#34;:&#34;rgba(255,255,255,0.05)&#34;},&#34;margin&#34;:{&#34;l&#34;:60,&#34;r&#34;:20,&#34;t&#34;:30,&#34;b&#34;:40},&#34;paper_bgcolor&#34;:&#34;rgba(0,0,0,0)&#34;,&#34;plot_bgcolor&#34;:&#34;rgba(0,0,0,0)&#34;,&#34;height&#34;:260},                        {&#34;responsive&#34;: true}                    )                };            &lt;/script&gt;        &lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Vulnerabilities list -->
+        <div class="glass-card p-4 mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary border-opacity-25 pb-3">
+                <h3 class="mb-0 text-white">Vulnerability Findings & Anomalies</h3>
+                <span class="badge bg-dark border border-secondary">4 Consolidated Findings</span>
+            </div>
+
+            
+                <div class="accordion accordion-flush bg-transparent" id="findingsAccordion">
+                    
+                        <div class="accordion-item bg-transparent text-white border-bottom border-secondary border-opacity-25 mb-3">
+                            <h2 class="accordion-header" id="heading-1">
+                                <button class="accordion-button collapsed bg-transparent text-white shadow-none px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-1" aria-expanded="false" aria-controls="collapse-1">
+                                    <div class="d-flex align-items-center w-100">
+                                        <span class="badge badge-medium me-3 px-3 py-2" style="min-width: 90px;">MEDIUM</span>
+                                        <span class="fs-5 me-auto text-start">Missing Security Header: Strict-Transport-Security</span>
+                                        <span class="badge bg-secondary bg-opacity-25 text-info font-monospace me-3">PassiveAnalyzer</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapse-1" class="accordion-collapse collapse" aria-labelledby="heading-1" data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body px-0 pt-3">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <h6 class="text-info">Description</h6>
+                                            <p class="text-white-50">HTTP Strict Transport Security (HSTS) header is missing. Without HSTS, attackers can perform SSL stripping attacks.</p>
+
+                                            <h6 class="text-info mt-3">Recommendation</h6>
+                                            <p class="text-white-50">Configure the &#39;Strict-Transport-Security&#39; header with a max-age value (e.g. &#39;max-age=31536000; includeSubDomains&#39;).</p>
+                                        </div>
+                                        <div class="col-md-4 border-start border-secondary border-opacity-25 ps-3">
+                                            <h6 class="text-info">Affected Resource</h6>
+                                            <p class="font-monospace text-warning text-break" style="font-size: 0.9rem;">https://google.com</p>
+
+                                            <h6 class="text-info mt-3">Reference URL</h6>
+                                            <p class="text-break" style="font-size: 0.85rem;">
+                                                
+                                                    <a href="https://owasp.org/www-project-secure-headers/" target="_blank" class="link-info">https://owasp.org/www-project-secure-headers/</a>
+                                                
+                                            </p>
+                                        </div>
+                                        
+                                            <div class="col-12 mt-3">
+                                                <h6 class="text-info">Technical Evidence</h6>
+                                                <pre><code>Target Headers:
+Content-Type: text/html; charset=ISO-8859-1
+Date: Mon, 29 Jun 2026 10:06:21 GMT
+Expires: -1
+Cache-Control: private, max-age=0
+Content-Security-Policy-Report-Only: object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-GbibpAMxG9AXloqBDjcPfQ&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
+Accept-CH: Sec-CH-Prefers-Color-Scheme
+P3P: CP=&#34;This is not a P3P policy! See g.co/p3phelp for more info.&#34;
+Content-Encoding: gzip
+Server: gws
+X-XSS-Protection: 0
+X-Frame-Options: SAMEORIGIN
+Set-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly
+Alt-Svc: h3=&#34;:443&#34;; ma=2592000,h3-29=&#34;:443&#34;; ma=2592000
+Transfer-Encoding: chunked</code></pre>
+                                            </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <div class="accordion-item bg-transparent text-white border-bottom border-secondary border-opacity-25 mb-3">
+                            <h2 class="accordion-header" id="heading-2">
+                                <button class="accordion-button collapsed bg-transparent text-white shadow-none px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-2" aria-expanded="false" aria-controls="collapse-2">
+                                    <div class="d-flex align-items-center w-100">
+                                        <span class="badge badge-low me-3 px-3 py-2" style="min-width: 90px;">LOW</span>
+                                        <span class="fs-5 me-auto text-start">Missing Security Header: X-Content-Type-Options</span>
+                                        <span class="badge bg-secondary bg-opacity-25 text-info font-monospace me-3">PassiveAnalyzer</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapse-2" class="accordion-collapse collapse" aria-labelledby="heading-2" data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body px-0 pt-3">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <h6 class="text-info">Description</h6>
+                                            <p class="text-white-50">X-Content-Type-Options header is missing. Browsers might attempt to sniff MIME types, leading to script execution risks.</p>
+
+                                            <h6 class="text-info mt-3">Recommendation</h6>
+                                            <p class="text-white-50">Configure &#39;X-Content-Type-Options&#39; header set to &#39;nosniff&#39;.</p>
+                                        </div>
+                                        <div class="col-md-4 border-start border-secondary border-opacity-25 ps-3">
+                                            <h6 class="text-info">Affected Resource</h6>
+                                            <p class="font-monospace text-warning text-break" style="font-size: 0.9rem;">https://google.com</p>
+
+                                            <h6 class="text-info mt-3">Reference URL</h6>
+                                            <p class="text-break" style="font-size: 0.85rem;">
+                                                
+                                                    <a href="https://owasp.org/www-project-secure-headers/" target="_blank" class="link-info">https://owasp.org/www-project-secure-headers/</a>
+                                                
+                                            </p>
+                                        </div>
+                                        
+                                            <div class="col-12 mt-3">
+                                                <h6 class="text-info">Technical Evidence</h6>
+                                                <pre><code>Target Headers:
+Content-Type: text/html; charset=ISO-8859-1
+Date: Mon, 29 Jun 2026 10:06:21 GMT
+Expires: -1
+Cache-Control: private, max-age=0
+Content-Security-Policy-Report-Only: object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-GbibpAMxG9AXloqBDjcPfQ&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
+Accept-CH: Sec-CH-Prefers-Color-Scheme
+P3P: CP=&#34;This is not a P3P policy! See g.co/p3phelp for more info.&#34;
+Content-Encoding: gzip
+Server: gws
+X-XSS-Protection: 0
+X-Frame-Options: SAMEORIGIN
+Set-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly
+Alt-Svc: h3=&#34;:443&#34;; ma=2592000,h3-29=&#34;:443&#34;; ma=2592000
+Transfer-Encoding: chunked</code></pre>
+                                            </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <div class="accordion-item bg-transparent text-white border-bottom border-secondary border-opacity-25 mb-3">
+                            <h2 class="accordion-header" id="heading-3">
+                                <button class="accordion-button collapsed bg-transparent text-white shadow-none px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-3" aria-expanded="false" aria-controls="collapse-3">
+                                    <div class="d-flex align-items-center w-100">
+                                        <span class="badge badge-low me-3 px-3 py-2" style="min-width: 90px;">LOW</span>
+                                        <span class="fs-5 me-auto text-start">Missing Security Header: Content-Security-Policy</span>
+                                        <span class="badge bg-secondary bg-opacity-25 text-info font-monospace me-3">PassiveAnalyzer</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapse-3" class="accordion-collapse collapse" aria-labelledby="heading-3" data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body px-0 pt-3">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <h6 class="text-info">Description</h6>
+                                            <p class="text-white-50">Content Security Policy (CSP) header is missing. CSP is crucial to mitigating Cross-Site Scripting (XSS) and data injection.</p>
+
+                                            <h6 class="text-info mt-3">Recommendation</h6>
+                                            <p class="text-white-50">Define a robust &#39;Content-Security-Policy&#39; that restricts script, style, and object loading sources.</p>
+                                        </div>
+                                        <div class="col-md-4 border-start border-secondary border-opacity-25 ps-3">
+                                            <h6 class="text-info">Affected Resource</h6>
+                                            <p class="font-monospace text-warning text-break" style="font-size: 0.9rem;">https://google.com</p>
+
+                                            <h6 class="text-info mt-3">Reference URL</h6>
+                                            <p class="text-break" style="font-size: 0.85rem;">
+                                                
+                                                    <a href="https://owasp.org/www-project-secure-headers/" target="_blank" class="link-info">https://owasp.org/www-project-secure-headers/</a>
+                                                
+                                            </p>
+                                        </div>
+                                        
+                                            <div class="col-12 mt-3">
+                                                <h6 class="text-info">Technical Evidence</h6>
+                                                <pre><code>Target Headers:
+Content-Type: text/html; charset=ISO-8859-1
+Date: Mon, 29 Jun 2026 10:06:21 GMT
+Expires: -1
+Cache-Control: private, max-age=0
+Content-Security-Policy-Report-Only: object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-GbibpAMxG9AXloqBDjcPfQ&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
+Accept-CH: Sec-CH-Prefers-Color-Scheme
+P3P: CP=&#34;This is not a P3P policy! See g.co/p3phelp for more info.&#34;
+Content-Encoding: gzip
+Server: gws
+X-XSS-Protection: 0
+X-Frame-Options: SAMEORIGIN
+Set-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly
+Alt-Svc: h3=&#34;:443&#34;; ma=2592000,h3-29=&#34;:443&#34;; ma=2592000
+Transfer-Encoding: chunked</code></pre>
+                                            </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <div class="accordion-item bg-transparent text-white border-bottom border-secondary border-opacity-25 mb-3">
+                            <h2 class="accordion-header" id="heading-4">
+                                <button class="accordion-button collapsed bg-transparent text-white shadow-none px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-4" aria-expanded="false" aria-controls="collapse-4">
+                                    <div class="d-flex align-items-center w-100">
+                                        <span class="badge badge-info me-3 px-3 py-2" style="min-width: 90px;">INFO</span>
+                                        <span class="fs-5 me-auto text-start">Missing Security Header: Referrer-Policy</span>
+                                        <span class="badge bg-secondary bg-opacity-25 text-info font-monospace me-3">PassiveAnalyzer</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="collapse-4" class="accordion-collapse collapse" aria-labelledby="heading-4" data-bs-parent="#findingsAccordion">
+                                <div class="accordion-body px-0 pt-3">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <h6 class="text-info">Description</h6>
+                                            <p class="text-white-50">Referrer-Policy header is missing. Secure referrers should be enforced to prevent leaking sensitive query variables.</p>
+
+                                            <h6 class="text-info mt-3">Recommendation</h6>
+                                            <p class="text-white-50">Configure &#39;Referrer-Policy&#39; to &#39;strict-origin-when-cross-origin&#39; or &#39;no-referrer&#39;.</p>
+                                        </div>
+                                        <div class="col-md-4 border-start border-secondary border-opacity-25 ps-3">
+                                            <h6 class="text-info">Affected Resource</h6>
+                                            <p class="font-monospace text-warning text-break" style="font-size: 0.9rem;">https://google.com</p>
+
+                                            <h6 class="text-info mt-3">Reference URL</h6>
+                                            <p class="text-break" style="font-size: 0.85rem;">
+                                                
+                                                    <a href="https://owasp.org/www-project-secure-headers/" target="_blank" class="link-info">https://owasp.org/www-project-secure-headers/</a>
+                                                
+                                            </p>
+                                        </div>
+                                        
+                                            <div class="col-12 mt-3">
+                                                <h6 class="text-info">Technical Evidence</h6>
+                                                <pre><code>Target Headers:
+Content-Type: text/html; charset=ISO-8859-1
+Date: Mon, 29 Jun 2026 10:06:21 GMT
+Expires: -1
+Cache-Control: private, max-age=0
+Content-Security-Policy-Report-Only: object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-GbibpAMxG9AXloqBDjcPfQ&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
+Accept-CH: Sec-CH-Prefers-Color-Scheme
+P3P: CP=&#34;This is not a P3P policy! See g.co/p3phelp for more info.&#34;
+Content-Encoding: gzip
+Server: gws
+X-XSS-Protection: 0
+X-Frame-Options: SAMEORIGIN
+Set-Cookie: __Secure-STRP=ANmZwa1Xb7UjI8n0bHtCShqusrtP3uIjqk7kjRFVkSrUDteLWplHsPC2q747vcs5o4I5jh_iMJXkqn3j1Yq8a5tlvl8VIeDJ5hNy; expires=Mon, 29-Jun-2026 10:11:21 GMT; path=/; domain=.google.com; Secure; SameSite=strict, AEC=AdJVEavGPiUpOGxkbcMu61u6R7yrwYFXH6vZKSzQ4_Ue_L02ixkxxQvYdLE; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax, NID=532=IfQorxAQSn_9hGWtRRpifPd-gG4eSDH5eGcoLl0gVv3EXM8S65bR0WXc4sMogmsZUqikI0sLx8TUwbb3UGna0Qqq9hA_Trf_oFc16xPafX9U9pN3-6WS6EKajWtbBHZoPuMEqjR4ZZU717cvOqSQsUI8VCLNR7jl-bvu-AvRh3JGtnnTYXY3xlacwYt_nOy5SZ1g2CwJtxriCL2QhdrJFFqR; expires=Tue, 29-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; HttpOnly, __Secure-BUCKET=CLMC; expires=Sat, 26-Dec-2026 10:06:21 GMT; path=/; domain=.google.com; Secure; HttpOnly
+Alt-Svc: h3=&#34;:443&#34;; ma=2592000,h3-29=&#34;:443&#34;; ma=2592000
+Transfer-Encoding: chunked</code></pre>
+                                            </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                </div>
+            
+        </div>
+
+        <!-- Active Scanner Operations Summary -->
+        <div class="glass-card p-4">
+            <h3 class="text-white mb-4 border-bottom border-secondary border-opacity-25 pb-2">Scanner Logs & Coverage</h3>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>Scanner</th>
+                            <th>Status</th>
+                            <th>Raw Outputs File</th>
+                            <th>Findings</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                            <tr>
+                                <td class="font-monospace text-info">SSLScan</td>
+                                <td>
+                                    
+                                        <span class="badge bg-danger">Failed</span>
+                                    
+                                </td>
+                                <td class="text-muted font-monospace text-break" style="font-size: 0.85rem;">
+                                    N/A
+                                </td>
+                                <td>0</td>
+                                <td>0.00s</td>
+                            </tr>
+                        
+                            <tr>
+                                <td class="font-monospace text-info">WhatWeb</td>
+                                <td>
+                                    
+                                        <span class="badge bg-danger">Failed</span>
+                                    
+                                </td>
+                                <td class="text-muted font-monospace text-break" style="font-size: 0.85rem;">
+                                    N/A
+                                </td>
+                                <td>0</td>
+                                <td>0.00s</td>
+                            </tr>
+                        
+                            <tr>
+                                <td class="font-monospace text-info">Nmap</td>
+                                <td>
+                                    
+                                        <span class="badge bg-danger">Failed</span>
+                                    
+                                </td>
+                                <td class="text-muted font-monospace text-break" style="font-size: 0.85rem;">
+                                    N/A
+                                </td>
+                                <td>0</td>
+                                <td>0.00s</td>
+                            </tr>
+                        
+                            <tr>
+                                <td class="font-monospace text-info">Nikto</td>
+                                <td>
+                                    
+                                        <span class="badge bg-danger">Failed</span>
+                                    
+                                </td>
+                                <td class="text-muted font-monospace text-break" style="font-size: 0.85rem;">
+                                    N/A
+                                </td>
+                                <td>0</td>
+                                <td>0.00s</td>
+                            </tr>
+                        
+                            <tr>
+                                <td class="font-monospace text-info">Nuclei</td>
+                                <td>
+                                    
+                                        <span class="badge bg-danger">Failed</span>
+                                    
+                                </td>
+                                <td class="text-muted font-monospace text-break" style="font-size: 0.85rem;">
+                                    N/A
+                                </td>
+                                <td>0</td>
+                                <td>0.00s</td>
+                            </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-center text-secondary">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 AutoRecon Pro. Created for security auditing and authorization-based assessments only.</p>
+            <small class="text-muted">Always maintain written scan permission before auditing client target domains.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

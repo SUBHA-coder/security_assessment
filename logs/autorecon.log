@@ -1,0 +1,44 @@
+[2026-06-29 15:33:45,813] [INFO] [main.py:48] - Target validated. URL: http://agentstudio.in | Hostname: agentstudio.in | IP: 216.198.79.1
+[2026-06-29 15:33:46,593] [INFO] [validators.py:118] - Target supports HTTPS: https://agentstudio.in (HTTP 200)
+[2026-06-29 15:33:46,603] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nmap: name 'shutil' is not defined
+[2026-06-29 15:33:46,604] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner SSLScan: name 'shutil' is not defined
+[2026-06-29 15:33:46,604] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner WhatWeb: name 'shutil' is not defined
+[2026-06-29 15:33:46,604] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nikto: name 'shutil' is not defined
+[2026-06-29 15:33:46,604] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nuclei: name 'shutil' is not defined
+[2026-06-29 15:33:46,608] [INFO] [analyzer.py:21] - Running passive HTTP analysis on: https://agentstudio.in
+[2026-06-29 15:33:47,083] [INFO] [analyzer.py:114] - Deduplicating findings. Initial count: 4
+[2026-06-29 15:33:47,084] [INFO] [analyzer.py:135] - Deduplicated finished. Final consolidated count: 4
+[2026-06-29 15:33:47,084] [INFO] [risk_engine.py:34] - Computing risk score for 4 findings.
+[2026-06-29 15:33:47,084] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: X-Frame-Options' | Severity: LOW | Deduction: 3
+[2026-06-29 15:33:47,084] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: X-Content-Type-Options' | Severity: LOW | Deduction: 3
+[2026-06-29 15:33:47,084] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: Content-Security-Policy' | Severity: LOW | Deduction: 3
+[2026-06-29 15:33:47,084] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: Referrer-Policy' | Severity: INFO | Deduction: 1
+[2026-06-29 15:33:47,084] [INFO] [risk_engine.py:56] - Risk Score calculation completed: 90/100 (Excellent)
+[2026-06-29 15:33:47,086] [INFO] [report_engine.py:30] - Generating visual HTML report at: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_agentstudio.in_20260629_153347.html
+[2026-06-29 15:33:47,193] [INFO] [report_engine.py:61] - HTML report generated successfully.
+[2026-06-29 15:33:47,193] [INFO] [exporter.py:64] - Exporting findings list to CSV: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_agentstudio.in_20260629_153347.csv
+[2026-06-29 15:33:47,193] [INFO] [exporter.py:92] - CSV report saved successfully.
+[2026-06-29 15:33:47,193] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_agentstudio.in_20260629_153347.json
+[2026-06-29 15:33:47,194] [INFO] [exporter.py:50] - JSON report saved successfully.
+[2026-06-29 15:36:18,770] [INFO] [main.py:48] - Target validated. URL: http://google.com | Hostname: google.com | IP: 142.250.206.174
+[2026-06-29 15:36:20,503] [INFO] [validators.py:118] - Target supports HTTPS: https://google.com (HTTP 200)
+[2026-06-29 15:36:20,509] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner SSLScan: name 'shutil' is not defined
+[2026-06-29 15:36:20,509] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner WhatWeb: name 'shutil' is not defined
+[2026-06-29 15:36:20,509] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nmap: name 'shutil' is not defined
+[2026-06-29 15:36:20,509] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nikto: name 'shutil' is not defined
+[2026-06-29 15:36:20,509] [ERROR] [scanner_manager.py:128] - Thread execution error for scanner Nuclei: name 'shutil' is not defined
+[2026-06-29 15:36:20,513] [INFO] [analyzer.py:21] - Running passive HTTP analysis on: https://google.com
+[2026-06-29 15:36:21,729] [INFO] [analyzer.py:114] - Deduplicating findings. Initial count: 4
+[2026-06-29 15:36:21,729] [INFO] [analyzer.py:135] - Deduplicated finished. Final consolidated count: 4
+[2026-06-29 15:36:21,729] [INFO] [risk_engine.py:34] - Computing risk score for 4 findings.
+[2026-06-29 15:36:21,729] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: Strict-Transport-Security' | Severity: MEDIUM | Deduction: 7
+[2026-06-29 15:36:21,729] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: X-Content-Type-Options' | Severity: LOW | Deduction: 3
+[2026-06-29 15:36:21,729] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: Content-Security-Policy' | Severity: LOW | Deduction: 3
+[2026-06-29 15:36:21,729] [DEBUG] [risk_engine.py:40] - Finding: 'Missing Security Header: Referrer-Policy' | Severity: INFO | Deduction: 1
+[2026-06-29 15:36:21,729] [INFO] [risk_engine.py:56] - Risk Score calculation completed: 86/100 (Good)
+[2026-06-29 15:36:21,730] [INFO] [report_engine.py:30] - Generating visual HTML report at: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_google.com_20260629_153621.html
+[2026-06-29 15:36:21,833] [INFO] [report_engine.py:61] - HTML report generated successfully.
+[2026-06-29 15:36:21,833] [INFO] [exporter.py:64] - Exporting findings list to CSV: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_google.com_20260629_153621.csv
+[2026-06-29 15:36:21,834] [INFO] [exporter.py:92] - CSV report saved successfully.
+[2026-06-29 15:36:21,834] [INFO] [exporter.py:18] - Exporting assessment report to JSON: /home/subhadipdas/Desktop/autorecon2/security_assessment/reports/report_google.com_20260629_153621.json
+[2026-06-29 15:36:21,834] [INFO] [exporter.py:50] - JSON report saved successfully.

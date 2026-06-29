@@ -1,0 +1,88 @@
+{
+    "target_info": {
+        "url": "http://agentstudio.in",
+        "hostname": "agentstudio.in",
+        "ip_address": "216.198.79.1",
+        "dns_records": {},
+        "tls_support": true,
+        "preferred_url": "https://agentstudio.in"
+    },
+    "scan_timestamp": "2026-06-29 15:33:47",
+    "security_score": 90,
+    "risk_level": "Excellent",
+    "risk_color": "green",
+    "findings": [
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "LOW",
+            "title": "Missing Security Header: X-Frame-Options",
+            "description": "X-Frame-Options header is missing. This allows the page to be framed inside an iframe, making it vulnerable to Clickjacking.",
+            "evidence": "Target Headers:\nAccept-Ranges: bytes\nAccess-Control-Allow-Origin: *\nAge: 1140026\nCache-Control: public, max-age=0, must-revalidate\nContent-Disposition: inline\nContent-Length: 998\nContent-Type: text/html; charset=utf-8\nDate: Mon, 29 Jun 2026 10:03:47 GMT\nEtag: \"d91ee568c32152d1cd9981916f0db79d\"\nLast-Modified: Tue, 16 Jun 2026 05:23:20 GMT\nServer: Vercel\nStrict-Transport-Security: max-age=63072000\nX-Vercel-Cache: HIT\nX-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",
+            "recommendation": "Configure 'X-Frame-Options' to 'DENY' or 'SAMEORIGIN'.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://agentstudio.in"
+        },
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "LOW",
+            "title": "Missing Security Header: X-Content-Type-Options",
+            "description": "X-Content-Type-Options header is missing. Browsers might attempt to sniff MIME types, leading to script execution risks.",
+            "evidence": "Target Headers:\nAccept-Ranges: bytes\nAccess-Control-Allow-Origin: *\nAge: 1140026\nCache-Control: public, max-age=0, must-revalidate\nContent-Disposition: inline\nContent-Length: 998\nContent-Type: text/html; charset=utf-8\nDate: Mon, 29 Jun 2026 10:03:47 GMT\nEtag: \"d91ee568c32152d1cd9981916f0db79d\"\nLast-Modified: Tue, 16 Jun 2026 05:23:20 GMT\nServer: Vercel\nStrict-Transport-Security: max-age=63072000\nX-Vercel-Cache: HIT\nX-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",
+            "recommendation": "Configure 'X-Content-Type-Options' header set to 'nosniff'.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://agentstudio.in"
+        },
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "LOW",
+            "title": "Missing Security Header: Content-Security-Policy",
+            "description": "Content Security Policy (CSP) header is missing. CSP is crucial to mitigating Cross-Site Scripting (XSS) and data injection.",
+            "evidence": "Target Headers:\nAccept-Ranges: bytes\nAccess-Control-Allow-Origin: *\nAge: 1140026\nCache-Control: public, max-age=0, must-revalidate\nContent-Disposition: inline\nContent-Length: 998\nContent-Type: text/html; charset=utf-8\nDate: Mon, 29 Jun 2026 10:03:47 GMT\nEtag: \"d91ee568c32152d1cd9981916f0db79d\"\nLast-Modified: Tue, 16 Jun 2026 05:23:20 GMT\nServer: Vercel\nStrict-Transport-Security: max-age=63072000\nX-Vercel-Cache: HIT\nX-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",
+            "recommendation": "Define a robust 'Content-Security-Policy' that restricts script, style, and object loading sources.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://agentstudio.in"
+        },
+        {
+            "scanner": "PassiveAnalyzer",
+            "severity": "INFO",
+            "title": "Missing Security Header: Referrer-Policy",
+            "description": "Referrer-Policy header is missing. Secure referrers should be enforced to prevent leaking sensitive query variables.",
+            "evidence": "Target Headers:\nAccept-Ranges: bytes\nAccess-Control-Allow-Origin: *\nAge: 1140026\nCache-Control: public, max-age=0, must-revalidate\nContent-Disposition: inline\nContent-Length: 998\nContent-Type: text/html; charset=utf-8\nDate: Mon, 29 Jun 2026 10:03:47 GMT\nEtag: \"d91ee568c32152d1cd9981916f0db79d\"\nLast-Modified: Tue, 16 Jun 2026 05:23:20 GMT\nServer: Vercel\nStrict-Transport-Security: max-age=63072000\nX-Vercel-Cache: HIT\nX-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",
+            "recommendation": "Configure 'Referrer-Policy' to 'strict-origin-when-cross-origin' or 'no-referrer'.",
+            "reference": "https://owasp.org/www-project-secure-headers/",
+            "affected_resource": "https://agentstudio.in"
+        }
+    ],
+    "scanners_execution": {
+        "Nmap": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "SSLScan": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "WhatWeb": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "Nikto": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        },
+        "Nuclei": {
+            "success": false,
+            "execution_time_seconds": 0.0,
+            "error_message": "Thread crash: name 'shutil' is not defined",
+            "findings_count": 0
+        }
+    }
+}

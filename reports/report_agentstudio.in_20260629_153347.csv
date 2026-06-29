@@ -1,0 +1,61 @@
+Scanner,Severity,Title,Description,Evidence,Recommendation,Reference
+PassiveAnalyzer,LOW,Missing Security Header: X-Frame-Options,"X-Frame-Options header is missing. This allows the page to be framed inside an iframe, making it vulnerable to Clickjacking.","Target Headers:
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 1140026
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 998
+Content-Type: text/html; charset=utf-8
+Date: Mon, 29 Jun 2026 10:03:47 GMT
+Etag: ""d91ee568c32152d1cd9981916f0db79d""
+Last-Modified: Tue, 16 Jun 2026 05:23:20 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",Configure 'X-Frame-Options' to 'DENY' or 'SAMEORIGIN'.,https://owasp.org/www-project-secure-headers/
+PassiveAnalyzer,LOW,Missing Security Header: X-Content-Type-Options,"X-Content-Type-Options header is missing. Browsers might attempt to sniff MIME types, leading to script execution risks.","Target Headers:
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 1140026
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 998
+Content-Type: text/html; charset=utf-8
+Date: Mon, 29 Jun 2026 10:03:47 GMT
+Etag: ""d91ee568c32152d1cd9981916f0db79d""
+Last-Modified: Tue, 16 Jun 2026 05:23:20 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",Configure 'X-Content-Type-Options' header set to 'nosniff'.,https://owasp.org/www-project-secure-headers/
+PassiveAnalyzer,LOW,Missing Security Header: Content-Security-Policy,Content Security Policy (CSP) header is missing. CSP is crucial to mitigating Cross-Site Scripting (XSS) and data injection.,"Target Headers:
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 1140026
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 998
+Content-Type: text/html; charset=utf-8
+Date: Mon, 29 Jun 2026 10:03:47 GMT
+Etag: ""d91ee568c32152d1cd9981916f0db79d""
+Last-Modified: Tue, 16 Jun 2026 05:23:20 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6","Define a robust 'Content-Security-Policy' that restricts script, style, and object loading sources.",https://owasp.org/www-project-secure-headers/
+PassiveAnalyzer,INFO,Missing Security Header: Referrer-Policy,Referrer-Policy header is missing. Secure referrers should be enforced to prevent leaking sensitive query variables.,"Target Headers:
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 1140026
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 998
+Content-Type: text/html; charset=utf-8
+Date: Mon, 29 Jun 2026 10:03:47 GMT
+Etag: ""d91ee568c32152d1cd9981916f0db79d""
+Last-Modified: Tue, 16 Jun 2026 05:23:20 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::7nphz-1782727427047-73fd61ccaff6",Configure 'Referrer-Policy' to 'strict-origin-when-cross-origin' or 'no-referrer'.,https://owasp.org/www-project-secure-headers/
